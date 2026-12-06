@@ -1,0 +1,61 @@
+/* Tela de abertura: fundo verde, como na primeira tela do PDF. Texto escuro garante contraste. */
+.pagina {
+  min-height: 100dvh;
+  padding: var(--espaco-6) var(--espaco-5);
+  display: flex;
+  flex-direction: column;
+  background: var(--cor-verde);
+  color: var(--cor-texto);
+}
+
+.marca {
+  text-align: center;
+  font-size: 2.25rem;
+  font-weight: 800;
+}
+
+.titulo {
+  margin: auto 0;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-4);
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  color: var(--cor-verde-escuro);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.entrar {
+  font-weight: 700;
+}
+
+.entrar a {
+  color: var(--cor-azul);
+  font-weight: 800;
+}
+
+@media (min-width: 768px) {
+  .titulo {
+    text-align: center;
+  }
+}

@@ -1,0 +1,48 @@
+.grupo {
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.legenda {
+  padding: 0;
+  margin-bottom: var(--espaco-2);
+  font-weight: 700;
+}
+
+.caixas {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--espaco-2);
+}
+
+.caixa {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1.15;
+  max-height: 64px;
+  border: 2px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-fundo-suave);
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.caixa:focus {
+  border-color: var(--cor-verde-escuro);
+  background: var(--cor-fundo);
+}
+
+.caixaComErro {
+  border-color: var(--cor-erro);
+}
+
+.erro {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cor-erro);
+}

@@ -1,0 +1,7 @@
+.aviso {
+  padding: var(--espaco-3);
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-verde-claro);
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+}

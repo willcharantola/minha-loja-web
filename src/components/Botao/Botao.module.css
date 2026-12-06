@@ -1,0 +1,58 @@
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  min-height: 48px;
+  padding: var(--espaco-2) var(--espaco-5);
+  border: 2px solid transparent;
+  border-radius: var(--raio);
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    opacity 0.15s;
+}
+
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.larguraTotal {
+  width: 100%;
+}
+
+.primario {
+  background: var(--cor-azul);
+  color: #fff;
+}
+
+.primario:hover:not(:disabled) {
+  background: var(--cor-azul-hover);
+}
+
+.acao {
+  background: var(--cor-verde-escuro);
+  color: #fff;
+}
+
+.contorno {
+  background: var(--cor-fundo);
+  color: var(--cor-azul);
+  border-color: var(--cor-azul);
+}
+
+.texto {
+  min-height: auto;
+  padding: var(--espaco-1);
+  background: none;
+  color: var(--cor-verde-escuro);
+  font-size: 0.95rem;
+  text-decoration: underline;
+}
+
+.carregando {
+  font-weight: 600;
+}

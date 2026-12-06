@@ -1,0 +1,54 @@
+.sociais {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.ou {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+}
+
+.ou::before,
+.ou::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--cor-borda);
+}
+
+.botoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-3);
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  min-height: 44px;
+  padding: var(--espaco-2);
+  border: none;
+  border-radius: var(--raio);
+  background: var(--cor-verde-escuro);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.botao:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.emBreve {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}

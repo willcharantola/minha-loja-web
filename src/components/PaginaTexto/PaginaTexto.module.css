@@ -1,0 +1,37 @@
+.pagina {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--espaco-5) var(--espaco-4) var(--espaco-6);
+}
+
+.voltar {
+  color: var(--cor-verde-escuro);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.titulo {
+  margin-top: var(--espaco-4);
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.revisar {
+  margin: var(--espaco-3) 0 var(--espaco-5);
+  padding: var(--espaco-2) var(--espaco-3);
+  border-left: 4px solid var(--cor-alerta-borda);
+  background: var(--cor-alerta-fundo);
+  color: var(--cor-alerta);
+  font-weight: 700;
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.conteudo h2 {
+  margin-top: var(--espaco-3);
+  font-size: 1.15rem;
+}
