@@ -1,0 +1,54 @@
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  padding: var(--espaco-4);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  box-shadow: var(--sombra-cartao);
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+  color: var(--cor-verde-escuro);
+}
+
+.titulos {
+  flex: 1;
+  min-width: 0;
+}
+
+.titulo {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.subtitulo {
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+}
+
+.sucesso,
+.erro {
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio-pequeno);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.sucesso {
+  background: var(--cor-verde-claro);
+  color: var(--cor-verde-escuro);
+}
+
+.erro {
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+}

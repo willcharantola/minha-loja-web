@@ -1,0 +1,151 @@
+.estado {
+  padding: var(--espaco-6) var(--espaco-4);
+}
+
+.capa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 140px;
+  background: var(--cor-verde-claro);
+  overflow: hidden;
+}
+
+.imagemCapa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.saudacao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin-left: var(--espaco-2);
+  padding: var(--espaco-1) var(--espaco-5) var(--espaco-1) var(--espaco-1);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-fundo);
+  color: var(--cor-verde-escuro);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cor-verde-escuro);
+  color: var(--cor-fundo);
+  font-size: 1rem;
+}
+
+.cartaoLoja {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  margin: calc(-1 * var(--espaco-2)) var(--espaco-3) var(--espaco-4);
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  box-shadow: var(--sombra-cartao);
+}
+
+.logo,
+.logoVazia {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logoVazia {
+  display: grid;
+  place-items: center;
+  background: var(--cor-verde-claro);
+  color: var(--cor-verde-escuro);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.dadosLoja {
+  flex: 1;
+  min-width: 0;
+}
+
+.nomeLoja {
+  font-size: 1.15rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.editar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--cor-verde-escuro);
+}
+
+.produtos {
+  padding: var(--espaco-4);
+}
+
+.tituloProdutos {
+  margin-bottom: var(--espaco-3);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-4);
+  padding: var(--espaco-5) var(--espaco-4);
+  text-align: center;
+  color: var(--cor-texto-desabilitado);
+  font-weight: 700;
+}
+
+.iconeVazio {
+  color: var(--cor-borda);
+}
+
+.botaoAdicionar,
+.flutuante {
+  background: var(--cor-azul);
+  color: var(--cor-fundo);
+  text-decoration: none;
+}
+
+.botaoAdicionar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 280px;
+  min-height: 48px;
+  border-radius: var(--raio);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.flutuante {
+  position: fixed;
+  right: max(var(--espaco-4), calc(50% - var(--largura-app) / 2 + var(--espaco-4)));
+  bottom: 100px;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  box-shadow: var(--sombra-flutuante);
+}

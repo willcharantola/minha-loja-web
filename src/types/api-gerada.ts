@@ -164,6 +164,214 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/negocio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["NegocioController_obter"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["NegocioController_atualizar"];
+        trace?: never;
+    };
+    "/api/negocio/slug-disponivel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["NegocioController_slugDisponivel"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/negocio/entrega": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["NegocioController_salvarEntrega"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/negocio/formas-pagamento": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["NegocioController_salvarFormasPagamento"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/categorias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CategoriasController_listar"];
+        put?: never;
+        post: operations["CategoriasController_criar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/categorias/ordem": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["CategoriasController_reordenar"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/categorias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["CategoriasController_excluir"];
+        options?: never;
+        head?: never;
+        patch: operations["CategoriasController_renomear"];
+        trace?: never;
+    };
+    "/api/produtos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ProdutosController_listar"];
+        put?: never;
+        post: operations["ProdutosController_criar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/produtos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ProdutosController_obter"];
+        put?: never;
+        post?: never;
+        delete: operations["ProdutosController_excluir"];
+        options?: never;
+        head?: never;
+        patch: operations["ProdutosController_atualizar"];
+        trace?: never;
+    };
+    "/api/produtos/{id}/imagens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ProdutosController_adicionarImagem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/produtos/{id}/imagens/ordem": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["ProdutosController_reordenarImagens"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/produtos/{id}/imagens/{idImagem}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["ProdutosController_removerImagem"];
+        options?: never;
+        head?: never;
+        patch: operations["ProdutosController_tornarPrincipal"];
+        trace?: never;
+    };
+    "/api/uploads/url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["UploadsController_pedirUrl"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -248,6 +456,270 @@ export interface components {
             id_forma_pagamento: number;
             /** @example Pix */
             nome: string;
+        };
+        EntregaDto: {
+            /** @example true */
+            faz_entrega: boolean;
+            /**
+             * @description Taxa de entrega em reais.
+             * @example 5.00
+             */
+            valor: string | null;
+            /** @example 13:00 */
+            horario_inicio: string | null;
+            /** @example 21:00 */
+            horario_fim: string | null;
+            /** @example Rua das Marias, 123 */
+            endereco: string | null;
+            /** @example Retirada no local também. */
+            observacoes: string | null;
+        };
+        NegocioDto: {
+            /** @example 1 */
+            id_negocio: number;
+            /** @example 2 */
+            id_tipo_negocio: number;
+            /** @example Thethê Forminhas */
+            nome: string;
+            /** @example thethe-forminhas */
+            slug: string;
+            /** @example #22C55E */
+            cor_base: string | null;
+            url_logo: string | null;
+            url_capa: string | null;
+            /** @example https://www.instagram.com/thethe */
+            link_instagram: string | null;
+            /** @example https://wa.me/5567992345567 */
+            link_whatsapp: string | null;
+            entrega: components["schemas"]["EntregaDto"];
+            /**
+             * @description IDs das formas de pagamento aceitas.
+             * @example [
+             *       1,
+             *       2
+             *     ]
+             */
+            formas_pagamento: number[];
+        };
+        AtualizarNegocioDto: {
+            /** @example Thethê Forminhas */
+            nome?: string;
+            /** @example thethe-forminhas */
+            slug?: string;
+            /** @example 2 */
+            id_tipo_negocio?: number;
+            /** @example #22C55E */
+            cor_base?: string | null;
+            /** @description URL devolvida por POST /uploads/url. */
+            url_logo?: string | null;
+            /** @description URL devolvida por POST /uploads/url. */
+            url_capa?: string | null;
+            /** @example https://www.instagram.com/thethe */
+            link_instagram?: string | null;
+            /** @example https://wa.me/5567992345567 */
+            link_whatsapp?: string | null;
+        };
+        SlugDisponivelDto: {
+            /**
+             * @description Slug normalizado (minúsculas, sem espaços).
+             * @example thethe-forminhas
+             */
+            slug: string;
+            /** @example true */
+            disponivel: boolean;
+            /**
+             * @description Motivo, se indisponível.
+             * @example null
+             */
+            mensagem: string | null;
+        };
+        SalvarEntregaDto: {
+            /** @example true */
+            faz_entrega: boolean;
+            /** @example 5.00 */
+            valor?: string | null;
+            /** @example 13:00 */
+            horario_inicio?: string | null;
+            /** @example 21:00 */
+            horario_fim?: string | null;
+            /** @example Rua das Marias, 123 */
+            endereco?: string | null;
+            observacoes?: string | null;
+        };
+        SalvarFormasPagamentoDto: {
+            /**
+             * @example [
+             *       1,
+             *       2,
+             *       3
+             *     ]
+             */
+            ids: number[];
+        };
+        FormasPagamentoNegocioDto: {
+            /**
+             * @example [
+             *       1,
+             *       2,
+             *       3
+             *     ]
+             */
+            ids: number[];
+        };
+        CategoriaDto: {
+            /** @example 1 */
+            id_categoria: number;
+            /** @example Casamentos */
+            nome: string;
+            /** @example 0 */
+            ordem: number;
+            /**
+             * @description Quantidade de produtos nesta categoria.
+             * @example 7
+             */
+            total_produtos: number;
+        };
+        SalvarCategoriaDto: {
+            /** @example Casamentos */
+            nome: string;
+        };
+        OrdemDto: {
+            /**
+             * @description Todos os IDs, na nova ordem.
+             * @example [
+             *       3,
+             *       1,
+             *       2
+             *     ]
+             */
+            ids: number[];
+        };
+        ProdutoResumoDto: {
+            /** @example 1 */
+            id_produto: number;
+            /** @example Forminha 1 */
+            nome: string;
+            /**
+             * @description Preço em reais, como texto.
+             * @example 18.90
+             */
+            preco: string;
+            descricao: string | null;
+            /** @example true */
+            visivel: boolean;
+            /** @example 1 */
+            id_categoria: number | null;
+            /** @description URL da imagem principal. */
+            imagem_principal: string | null;
+        };
+        CriarProdutoDto: {
+            /** @example Forminha 1 */
+            nome: string;
+            /**
+             * @description Texto com ponto decimal, até 2 casas.
+             * @example 18.90
+             */
+            preco: string;
+            descricao?: string | null;
+            /**
+             * @description Vazio = sem categoria.
+             * @example 1
+             */
+            id_categoria?: number | null;
+            /**
+             * @default true
+             * @example true
+             */
+            visivel: boolean;
+        };
+        ImagemProdutoDto: {
+            /** @example 10 */
+            id_imagem: number;
+            url_imagem: string;
+            /** @example true */
+            principal: boolean;
+            /** @example 0 */
+            ordem: number;
+        };
+        ProdutoDto: {
+            /** @example 1 */
+            id_produto: number;
+            /** @example Forminha 1 */
+            nome: string;
+            /**
+             * @description Preço em reais, como texto.
+             * @example 18.90
+             */
+            preco: string;
+            descricao: string | null;
+            /** @example true */
+            visivel: boolean;
+            /** @example 1 */
+            id_categoria: number | null;
+            /** @description URL da imagem principal. */
+            imagem_principal: string | null;
+            imagens: components["schemas"]["ImagemProdutoDto"][];
+        };
+        AtualizarProdutoDto: {
+            /** @example Forminha 1 */
+            nome?: string;
+            /** @example 18.90 */
+            preco?: string;
+            descricao?: string | null;
+            /** @example 1 */
+            id_categoria?: number | null;
+            /** @example true */
+            visivel?: boolean;
+        };
+        AdicionarImagemDto: {
+            /** @description urlPublica devolvida por POST /uploads/url, depois do envio do arquivo. */
+            url_imagem: string;
+        };
+        AtualizarImagemDto: {
+            /**
+             * @description Só aceita true: marca esta imagem como a principal.
+             * @example true
+             */
+            principal: boolean;
+        };
+        PedirUploadDto: {
+            /**
+             * @example produto
+             * @enum {string}
+             */
+            finalidade: "produto" | "logo" | "capa";
+            /**
+             * @example image/jpeg
+             * @enum {string}
+             */
+            tipo_conteudo: "image/jpeg" | "image/png" | "image/webp";
+            /**
+             * @description Tamanho do arquivo em bytes (até 5 MB).
+             * @example 245760
+             */
+            tamanho: number;
+        };
+        InstrucoesUploadDto: {
+            /** @enum {string} */
+            driver: "local" | "s3";
+            /** @example negocios/1/produtos/3f1c...e2.jpg */
+            chave: string;
+            /** @description Endereço para o PUT do arquivo. */
+            urlUpload: string;
+            /** @enum {string} */
+            metodo: "PUT";
+            /**
+             * @example {
+             *       "Content-Type": "image/jpeg"
+             *     }
+             */
+            headers: {
+                [key: string]: string;
+            };
+            /** @description Se true, o PUT deve ir com credentials: "include" (envio pela própria API). */
+            incluirCredenciais: boolean;
+            /** @description URL do arquivo depois de enviado; é ela que se grava no produto/negócio. */
+            urlPublica: string;
         };
     };
     responses: never;
@@ -552,6 +1024,557 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FormaPagamentoDto"][];
+                };
+            };
+        };
+    };
+    NegocioController_obter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NegocioDto"];
+                };
+            };
+        };
+    };
+    NegocioController_atualizar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AtualizarNegocioDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NegocioDto"];
+                };
+            };
+            /** @description Dados inválidos ou slug reservado. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Slug já usado por outra loja. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    NegocioController_slugDisponivel: {
+        parameters: {
+            query: {
+                slug: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Consulta em tempo real enquanto o usuário digita. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SlugDisponivelDto"];
+                };
+            };
+        };
+    };
+    NegocioController_salvarEntrega: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalvarEntregaDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntregaDto"];
+                };
+            };
+        };
+    };
+    NegocioController_salvarFormasPagamento: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalvarFormasPagamentoDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormasPagamentoNegocioDto"];
+                };
+            };
+        };
+    };
+    CategoriasController_listar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoriaDto"][];
+                };
+            };
+        };
+    };
+    CategoriasController_criar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalvarCategoriaDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoriaDto"];
+                };
+            };
+            /** @description Nome repetido. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CategoriasController_reordenar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrdemDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoriaDto"][];
+                };
+            };
+        };
+    };
+    CategoriasController_excluir: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Excluída. Os produtos dela ficam sem categoria. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CategoriasController_renomear: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalvarCategoriaDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoriaDto"];
+                };
+            };
+            /** @description Nome repetido. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProdutosController_listar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Todos os produtos da loja, inclusive ocultos. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProdutoResumoDto"][];
+                };
+            };
+            /** @description Produto (ou imagem) não existe ou não é da sua loja. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProdutosController_criar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CriarProdutoDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProdutoDto"];
+                };
+            };
+            /** @description Limite de produtos do plano atingido. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Produto (ou imagem) não existe ou não é da sua loja. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProdutosController_obter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProdutoDto"];
+                };
+            };
+            /** @description Produto (ou imagem) não existe ou não é da sua loja. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProdutosController_excluir: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Produto e imagens excluídos. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Produto (ou imagem) não existe ou não é da sua loja. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProdutosController_atualizar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AtualizarProdutoDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProdutoDto"];
+                };
+            };
+            /** @description Produto (ou imagem) não existe ou não é da sua loja. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProdutosController_adicionarImagem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdicionarImagemDto"];
+            };
+        };
+        responses: {
+            /** @description Até 5 imagens; a primeira vira a principal. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProdutoDto"];
+                };
+            };
+            /** @description Produto (ou imagem) não existe ou não é da sua loja. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProdutosController_reordenarImagens: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrdemDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProdutoDto"];
+                };
+            };
+            /** @description Produto (ou imagem) não existe ou não é da sua loja. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProdutosController_removerImagem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                idImagem: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Remove a imagem; se era a principal, a próxima assume. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProdutoDto"];
+                };
+            };
+            /** @description Produto (ou imagem) não existe ou não é da sua loja. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProdutosController_tornarPrincipal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                idImagem: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AtualizarImagemDto"];
+            };
+        };
+        responses: {
+            /** @description Torna a imagem a principal. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProdutoDto"];
+                };
+            };
+            /** @description Produto (ou imagem) não existe ou não é da sua loja. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    UploadsController_pedirUrl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PedirUploadDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstrucoesUploadDto"];
                 };
             };
         };

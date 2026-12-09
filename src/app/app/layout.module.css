@@ -1,0 +1,7 @@
+.app {
+  max-width: var(--largura-app);
+  min-height: 100dvh;
+  margin: 0 auto;
+  /* espaço para a navegação inferior fixa */
+  padding-bottom: 104px;
+}

@@ -1,0 +1,46 @@
+.acoes {
+  padding: 0 var(--espaco-4);
+}
+
+.botoes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco-3);
+}
+
+.botao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: var(--espaco-2) var(--espaco-1);
+  border: none;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-verde-escuro);
+  box-shadow: var(--sombra-cartao);
+  color: var(--cor-fundo);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.aviso {
+  min-height: 1.5em;
+  margin-top: var(--espaco-2);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-verde-escuro);
+  word-break: break-all;
+}
+
+.endereco {
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
