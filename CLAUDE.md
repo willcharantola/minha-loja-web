@@ -31,3 +31,11 @@ Visão geral, regras de negócio e convenções: `../CLAUDE.md` (pasta comum). E
   senha), `CampoCodigo` (6 caixas), `Botao` (`primario` azul, `acao` verde, `contorno`, `texto`).
   Validações em `src/lib/validacao.ts`, equivalentes às dos DTOs da API.
 - Componentes com `useSearchParams` precisam de `<Suspense>` na página (exigência do `cacheComponents`).
+- Erros de API nas páginas da área logada: `useMensagemDeErro()` (`src/lib/sessao.ts`) devolve a mensagem e,
+  se a sessão expirou (401), leva para `/entrar`.
+- Imagens: `enviarImagem(arquivo, finalidade)` (`src/lib/upload.ts`) funciona com os drivers local e S3.
+  Imagens do usuário usam `<img>` (domínio variável), não `next/image`.
+- Preço digitado: `precoParaApi()` (`src/lib/dinheiro.ts`); WhatsApp/Instagram: `src/lib/contato.ts`;
+  cor da loja e contraste: `src/lib/cor.ts`.
+- Área logada: `src/app/app/layout.tsx` (largura de celular + navegação inferior). Páginas são componentes
+  de cliente que carregam os dados com `api()`.

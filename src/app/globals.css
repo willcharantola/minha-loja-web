@@ -8,6 +8,8 @@
   /* Verde escuro: use quando houver texto branco sobre verde (contraste AA com texto pequeno) */
   --cor-verde-escuro: #15803d;
   --cor-verde-claro: #dcfce7;
+  /* Texto/ícone inativo sobre --cor-verde-escuro (contraste 4,6:1) */
+  --cor-texto-sobre-verde-suave: var(--cor-verde-claro);
 
   /* Azul-marinho (botões principais de formulário: "Próximo", "Concluir") */
   --cor-azul: #1e3a8a;
@@ -33,6 +35,18 @@
 
   /* Cor de destaque da página pública: sobrescrita com a cor_base do negócio */
   --cor-destaque: var(--cor-verde);
+
+  /* Faixa do seletor de cor da loja (todas as matizes) */
+  --gradiente-matiz: linear-gradient(
+    to right,
+    hsl(0 65% 42%),
+    hsl(60 65% 42%),
+    hsl(120 65% 42%),
+    hsl(180 65% 42%),
+    hsl(240 65% 42%),
+    hsl(300 65% 42%),
+    hsl(359 65% 42%)
+  );
 
   /* Forma */
   --raio-pequeno: 6px;

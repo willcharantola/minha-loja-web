@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { AreaApp } from './AreaApp';
+import { Home } from './Home';
 
 export const metadata: Metadata = {
-  title: 'Minha área',
+  title: 'Meus produtos',
   robots: { index: false },
 };
 
 export default function PaginaApp() {
-  return <AreaApp />;
+  return <Home />;
 }
