@@ -33,8 +33,10 @@
   --cor-alerta-fundo: #fffbeb;
   --cor-foco: #2563eb;
 
-  /* Cor de destaque da página pública: sobrescrita com a cor_base do negócio */
-  --cor-destaque: var(--cor-verde);
+  /* Cor de destaque da página pública: sobrescrita (inline) com a cor_base do negócio e com o
+     texto de maior contraste sobre ela (src/lib/cor.ts). Padrão: verde escuro com texto branco. */
+  --cor-destaque: var(--cor-verde-escuro);
+  --cor-texto-sobre-destaque: #ffffff;
 
   /* Faixa do seletor de cor da loja (todas as matizes) */
   --gradiente-matiz: linear-gradient(

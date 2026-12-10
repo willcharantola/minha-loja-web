@@ -39,3 +39,16 @@ Visão geral, regras de negócio e convenções: `../CLAUDE.md` (pasta comum). E
   cor da loja e contraste: `src/lib/cor.ts`.
 - Área logada: `src/app/app/layout.tsx` (largura de celular + navegação inferior). Páginas são componentes
   de cliente que carregam os dados com `api()`.
+- Página pública `src/app/[slug]/`: componente de servidor sem JavaScript próprio; dados por
+  `buscarPaginaPublica()` (`src/lib/loja-publica.ts`, `'use cache'` + tag `loja:<slug>`). Ela usa a cor da
+  loja só como fundo (`--cor-destaque` + `--cor-texto-sobre-destaque`), nunca como cor de texto.
+- Alterações na loja feitas pelo `api()` avisam o `AtualizadorPaginaPublica` (layout do `/app`), que expira
+  o cache da página pública. Chamada nova que altere algo público por outro caminho: chame
+  `avisarAlteracaoNaLoja()` (`src/lib/alteracoes-loja.ts`).
+- Nome do cookie de sessão: `src/lib/sessao-cookie.ts` (usado pelo proxy e pela Server Action).
+- **Endereço da API:** no navegador, `API_URL` (`src/config/app.ts`, de `NEXT_PUBLIC_API_URL`; em produção
+  `/api`, que o rewrite do `next.config.ts` repassa para a API). No servidor (Server Components,
+  `generateMetadata`, `opengraph-image`, Server Actions), `API_URL_SERVIDOR` (`src/config/servidor.ts`,
+  URL absoluta); se precisar do usuário logado, repasse o cookie `sessao` da requisição (ver
+  `src/app/app/acoes.ts`). Não importe `src/config/servidor.ts` em componentes de cliente.
+

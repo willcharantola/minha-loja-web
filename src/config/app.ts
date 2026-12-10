@@ -7,5 +7,8 @@ export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? 'Minha Loja';
 /** Endereço do front (usado para montar o link público: APP_URL/slug). */
 export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000').replace(/\/+$/, '');
 
-/** Endereço da API, já com o prefixo /api. */
+/**
+ * Endereço da API usado pelo NAVEGADOR, já com o prefixo /api. Em produção: "/api" (mesmo domínio;
+ * o rewrite do next.config repassa para API_URL_SERVIDOR). No servidor use src/config/servidor.ts.
+ */
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001/api').replace(/\/+$/, '');

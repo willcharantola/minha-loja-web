@@ -26,3 +26,7 @@ export type CriarProduto = Schemas['CriarProdutoDto'];
 export type AtualizarProduto = Schemas['AtualizarProdutoDto'];
 export type InstrucoesUpload = Schemas['InstrucoesUploadDto'];
 export type FinalidadeArquivo = Schemas['PedirUploadDto']['finalidade'];
+export type PaginaPublica = Schemas['PaginaPublicaDto'];
+export type LojaPublica = Schemas['LojaPublicaDto'];
+export type ProdutoPublico = Schemas['ProdutoPublicoDto'];
+export type CategoriaPublica = Schemas['CategoriaPublicaDto'];

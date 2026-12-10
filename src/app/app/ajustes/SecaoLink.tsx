@@ -5,6 +5,7 @@ import { Botao } from '@/components/Botao/Botao';
 import { Aviso, Cartao } from '@/components/Cartao/Cartao';
 import { IconeLink } from '@/components/Icones/Icones';
 import { APP_URL } from '@/config/app';
+import { avisarAlteracaoNaLoja } from '@/lib/alteracoes-loja';
 import { api, ErroApi } from '@/lib/api';
 import { useMensagemDeErro } from '@/lib/sessao';
 import type { Negocio, SlugDisponivel } from '@/types/api';
@@ -54,6 +55,8 @@ export function SecaoLink({ negocio, aoAtualizar }: Props) {
     setSalvando(true);
     try {
       const atualizado = await api<Negocio>('/negocio', { metodo: 'PATCH', corpo: { slug: normalizado } });
+      // O endereço antigo também sai do cache (passa a dar 404).
+      avisarAlteracaoNaLoja({ slugAnterior: negocio.slug });
       aoAtualizar(atualizado);
       setSlug(atualizado.slug);
       setResultado({ tipo: 'sucesso', texto: 'Link atualizado. Lembre-se de divulgar o novo endereço.' });

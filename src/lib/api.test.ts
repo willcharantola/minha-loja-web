@@ -49,3 +49,31 @@ describe('api', () => {
     await expect(api('/saude')).rejects.toThrow('Não foi possível conectar ao servidor');
   });
 });
+
+describe('api: aviso de alteração na loja', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  async function avisosAo(metodo: 'GET' | 'POST' | 'PATCH' | 'DELETE', caminho: string, status = 200) {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(respostaJson(status, {})));
+    const ouvinte = vi.fn();
+    window.addEventListener('loja-alterada', ouvinte);
+    await api(caminho, { metodo }).catch(() => undefined);
+    window.removeEventListener('loja-alterada', ouvinte);
+    return ouvinte.mock.calls.length;
+  }
+
+  it('avisa quando uma alteração de negócio, produto ou categoria dá certo', async () => {
+    expect(await avisosAo('PATCH', '/negocio')).toBe(1);
+    expect(await avisosAo('POST', '/produtos/7/imagens')).toBe(1);
+    expect(await avisosAo('DELETE', '/categorias/3')).toBe(1);
+  });
+
+  it('não avisa em leituras, em erros nem em outras rotas', async () => {
+    expect(await avisosAo('GET', '/negocio')).toBe(0);
+    expect(await avisosAo('PATCH', '/negocio', 400)).toBe(0);
+    expect(await avisosAo('POST', '/auth/login')).toBe(0);
+    expect(await avisosAo('POST', '/uploads/url')).toBe(0);
+  });
+});

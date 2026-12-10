@@ -18,3 +18,16 @@ describe('proxy (proteção de /app)', () => {
     expect(resposta.headers.get('x-middleware-next')).toBe('1');
   });
 });
+
+describe('proxy (links de loja com maiúsculas)', () => {
+  it('redireciona para o endereço em minúsculas, mantendo a busca', () => {
+    const resposta = proxy(new NextRequest('http://localhost:3000/Thethe-Forminhas?origem=insta'));
+    expect(resposta.status).toBe(308);
+    expect(resposta.headers.get('location')).toBe('http://localhost:3000/thethe-forminhas?origem=insta');
+  });
+
+  it.each(['/thethe-forminhas', '/Loja/outra', '/Logo.PNG'])('não mexe em %s', (caminho) => {
+    const resposta = proxy(new NextRequest(`http://localhost:3000${caminho}`));
+    expect(resposta.headers.get('location')).toBeNull();
+  });
+});

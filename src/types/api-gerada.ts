@@ -372,6 +372,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/publico/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicoController_obter"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -720,6 +736,59 @@ export interface components {
             incluirCredenciais: boolean;
             /** @description URL do arquivo depois de enviado; é ela que se grava no produto/negócio. */
             urlPublica: string;
+        };
+        CategoriaPublicaDto: {
+            /** @example 3 */
+            id_categoria: number;
+            /** @example Forminhas */
+            nome: string;
+        };
+        ProdutoPublicoDto: {
+            /** @example 10 */
+            id_produto: number;
+            /** @example Forminha 1 */
+            nome: string;
+            /**
+             * @description Preço em reais.
+             * @example 18.90
+             */
+            preco: string;
+            descricao: string | null;
+            /** @example 3 */
+            id_categoria: number | null;
+            /** @description URLs das imagens, a principal primeiro. */
+            imagens: string[];
+        };
+        LojaPublicaDto: {
+            /** @example Thethê Forminhas */
+            nome: string;
+            /** @example thethe-forminhas */
+            slug: string;
+            /** @example Confeitaria */
+            tipo_negocio: string;
+            /** @example #22C55E */
+            cor_base: string | null;
+            url_logo: string | null;
+            url_capa: string | null;
+            /** @example https://www.instagram.com/thethe */
+            link_instagram: string | null;
+            /** @example https://wa.me/5567992345567 */
+            link_whatsapp: string | null;
+            /** @description Só as categorias com produtos visíveis, na ordem definida pelo lojista. */
+            categorias: components["schemas"]["CategoriaPublicaDto"][];
+            /** @description Só os produtos visíveis. */
+            produtos: components["schemas"]["ProdutoPublicoDto"][];
+            entrega: components["schemas"]["EntregaDto"];
+            formas_pagamento: components["schemas"]["FormaPagamentoDto"][];
+        };
+        PaginaPublicaDto: {
+            /**
+             * @description false quando a assinatura está inadimplente ou cancelada (a loja fica fora do ar).
+             * @example true
+             */
+            disponivel: boolean;
+            /** @description null quando indisponível. */
+            loja: components["schemas"]["LojaPublicaDto"] | null;
         };
     };
     responses: never;
@@ -1576,6 +1645,34 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["InstrucoesUploadDto"];
                 };
+            };
+        };
+    };
+    PublicoController_obter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginaPublicaDto"];
+                };
+            };
+            /** @description Loja não encontrada. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

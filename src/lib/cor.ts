@@ -45,3 +45,9 @@ export function corDoTextoSobre(hex: string): '#FFFFFF' | '#111827' {
   const contrastePreto = (l + 0.05) / (0.0092 + 0.05); // luminância de #111827
   return contrasteBranco >= contrastePreto ? '#FFFFFF' : '#111827';
 }
+
+/**
+ * Cor de destaque de quem não escolheu uma (igual a --cor-verde-escuro em globals.css). Só para
+ * onde CSS não chega, como a imagem de prévia gerada com next/og.
+ */
+export const COR_PADRAO_LOJA = '#15803D';
