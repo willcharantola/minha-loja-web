@@ -1,4 +1,5 @@
 import { API_URL } from '@/config/app';
+import { alteraALoja, avisarAlteracaoNaLoja } from './alteracoes-loja';
 
 /** Erro de campo no formato devolvido pela API. */
 export interface ErroCampo {
@@ -60,6 +61,9 @@ export async function api<T>(caminho: string, opcoes: OpcoesRequisicao = {}): Pr
     if (erro instanceof DOMException && erro.name === 'AbortError') throw erro;
     throw new ErroApi(0, MENSAGEM_SEM_CONEXAO);
   }
+
+  // Alteração bem-sucedida em algo da página pública: avisa para atualizar o cache dela.
+  if (resposta.ok && alteraALoja(metodo, caminho)) avisarAlteracaoNaLoja();
 
   if (resposta.status === 204) return undefined as T;
 

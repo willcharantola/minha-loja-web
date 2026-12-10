@@ -1,0 +1,49 @@
+.pagina {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-5);
+  padding: var(--espaco-5) var(--espaco-4);
+  background: var(--cor-fundo-suave);
+}
+
+.cartao {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-6) var(--espaco-5);
+  text-align: center;
+  background: var(--cor-fundo);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-cartao);
+}
+
+.cartao p {
+  color: var(--cor-texto-suave);
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: var(--cor-verde-escuro);
+  background: var(--cor-verde-claro);
+}
+
+.titulo {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.rodape {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
