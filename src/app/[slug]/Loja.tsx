@@ -10,7 +10,6 @@ import {
   IconeWhatsapp,
 } from '@/components/Icones/Icones';
 import { APP_NAME } from '@/config/app';
-import { usuarioDoInstagram } from '@/lib/contato';
 import { corDoTextoSobre } from '@/lib/cor';
 import { formatarPreco } from '@/lib/dinheiro';
 import type { Entrega, LojaPublica } from '@/types/api';
@@ -27,8 +26,6 @@ function estiloDaCor(cor: string | null): CSSProperties | undefined {
 }
 
 export function Loja({ loja }: { loja: LojaPublica }) {
-  const instagram = usuarioDoInstagram(loja.link_instagram);
-
   return (
     <div className={styles.pagina} style={estiloDaCor(loja.cor_base)}>
       <header className={styles.cabecalho}>
@@ -47,7 +44,7 @@ export function Loja({ loja }: { loja: LojaPublica }) {
           )}
           <h1 className={styles.nome}>{loja.nome}</h1>
 
-          {(loja.link_whatsapp || instagram) && (
+          {(loja.link_whatsapp || loja.link_instagram) && (
             <div className={styles.contatos}>
               {loja.link_whatsapp && (
                 <a
@@ -62,14 +59,13 @@ export function Loja({ loja }: { loja: LojaPublica }) {
               )}
               {loja.link_instagram && (
                 <a
-                  className={styles.botaoContorno}
+                  className={styles.botaoDestaque}
                   href={loja.link_instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Instagram ${instagram}`}
                 >
                   <IconeInstagram tamanho={20} />
-                  {instagram}
+                  Instagram
                 </a>
               )}
             </div>

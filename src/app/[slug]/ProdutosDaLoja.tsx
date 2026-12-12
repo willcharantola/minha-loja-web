@@ -2,8 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- imagens do lojista vêm de domínio variável (ver CLAUDE.md) */
 import { useState } from 'react';
-import { IconeSacola, IconeWhatsapp } from '@/components/Icones/Icones';
-import { linkDePedido } from '@/lib/contato';
+import { IconeSacola } from '@/components/Icones/Icones';
 import { formatarPreco } from '@/lib/dinheiro';
 import type { LojaPublica, ProdutoPublico } from '@/types/api';
 import styles from './ProdutosDaLoja.module.css';
@@ -45,10 +44,10 @@ function passaNoFiltro(produto: ProdutoPublico, filtro: Filtro, idsCategorias: n
 }
 
 interface Props {
-  loja: Pick<LojaPublica, 'categorias' | 'produtos' | 'link_whatsapp'>;
+  loja: Pick<LojaPublica, 'categorias' | 'produtos'>;
 }
 
-/** Abas de categoria + lista de produtos (foto, nome e descrição, preço à direita). */
+/** Abas de categoria + lista de produtos (nome, descrição e preço à esquerda; foto à direita). */
 export function ProdutosDaLoja({ loja }: Props) {
   const [filtro, setFiltro] = useState<Filtro>(TODOS);
   const abas = abasDaLoja(loja);
@@ -85,7 +84,7 @@ export function ProdutosDaLoja({ loja }: Props) {
       <ul className={styles.lista}>
         {visiveis.map((p, i) => (
           <li key={p.id_produto}>
-            <ItemProduto produto={p} linkWhatsapp={loja.link_whatsapp} prioritario={i < FOTOS_PRIORITARIAS} />
+            <ItemProduto produto={p} prioritario={i < FOTOS_PRIORITARIAS} />
           </li>
         ))}
       </ul>
@@ -93,27 +92,27 @@ export function ProdutosDaLoja({ loja }: Props) {
   );
 }
 
-function ItemProduto({
-  produto,
-  linkWhatsapp,
-  prioritario,
-}: {
-  produto: ProdutoPublico;
-  linkWhatsapp: string | null;
-  prioritario: boolean;
-}) {
+function ItemProduto({ produto, prioritario }: { produto: ProdutoPublico; prioritario: boolean }) {
   const idTitulo = `produto-${produto.id_produto}`;
   const foto = produto.imagens[0]; // a API manda a principal primeiro
 
   return (
     <article className={styles.produto} aria-labelledby={idTitulo}>
+      <div className={styles.texto}>
+        <h3 id={idTitulo} className={styles.nome}>
+          {produto.nome}
+        </h3>
+        {produto.descricao && <p className={styles.descricao}>{produto.descricao}</p>}
+        <p className={styles.preco}>{formatarPreco(produto.preco)}</p>
+      </div>
+
       {foto ? (
         <img
           className={styles.foto}
           src={foto}
           alt={produto.nome}
-          width={160}
-          height={160}
+          width={200}
+          height={200}
           loading={prioritario ? 'eager' : 'lazy'}
           decoding="async"
         />
@@ -122,27 +121,6 @@ function ItemProduto({
           <IconeSacola tamanho={28} />
         </span>
       )}
-
-      <div className={styles.texto}>
-        <h3 id={idTitulo} className={styles.nome}>
-          {produto.nome}
-        </h3>
-        {produto.descricao && <p className={styles.descricao}>{produto.descricao}</p>}
-        {linkWhatsapp && (
-          <a
-            className={styles.pedir}
-            href={linkDePedido(linkWhatsapp, produto)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Pedir pelo WhatsApp: ${produto.nome}`} // começa pelo texto visível (WCAG 2.5.3)
-          >
-            <IconeWhatsapp tamanho={16} />
-            Pedir<span className={styles.textoLongo}> pelo WhatsApp</span>
-          </a>
-        )}
-      </div>
-
-      <p className={styles.preco}>{formatarPreco(produto.preco)}</p>
     </article>
   );
 }

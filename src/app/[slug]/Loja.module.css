@@ -5,7 +5,7 @@
  */
 .pagina {
   min-height: 100dvh;
-  background: var(--cor-fundo-suave);
+  background: var(--cor-fundo);
 }
 
 /* ------------------------------------------------------------------ cabeçalho */
@@ -13,7 +13,6 @@
 .cabecalho {
   background: var(--cor-fundo);
   padding-bottom: var(--espaco-5);
-  box-shadow: var(--sombra-cartao);
 }
 
 .capa,
@@ -77,33 +76,23 @@
   margin-top: var(--espaco-3);
 }
 
-.botaoDestaque,
-.botaoContorno {
+.botaoDestaque {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--espaco-2);
   min-height: 48px;
   padding: var(--espaco-2) var(--espaco-3);
-  border-radius: var(--raio);
+  border-radius: 6px;
   font-weight: 600;
   overflow-wrap: anywhere;
   text-decoration: none;
+  color: var(--cor-texto-sobre-destaque);
+  background: var(--cor-destaque);
   border: 2px solid var(--cor-destaque);
 }
 
-.botaoDestaque {
-  color: var(--cor-texto-sobre-destaque);
-  background: var(--cor-destaque);
-}
-
-.botaoContorno {
-  color: var(--cor-texto);
-  background: var(--cor-fundo);
-}
-
-.botaoDestaque:hover,
-.botaoContorno:hover {
+.botaoDestaque:hover {
   filter: brightness(0.94);
 }
 
@@ -112,7 +101,9 @@
 .conteudo {
   max-width: var(--largura-site);
   margin: 0 auto;
-  padding: var(--espaco-5) var(--espaco-4) var(--espaco-6);
+  /* margem lateral de segurança (inclui o recorte da tela em celulares com notch) */
+  padding: var(--espaco-2) max(var(--espaco-4), env(safe-area-inset-right)) var(--espaco-6)
+    max(var(--espaco-4), env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   gap: var(--espaco-6);
@@ -127,7 +118,7 @@
   padding: var(--espaco-6) var(--espaco-4);
   text-align: center;
   color: var(--cor-texto-suave);
-  background: var(--cor-fundo);
+  background: var(--cor-fundo-suave);
   border-radius: var(--raio-grande);
 }
 
