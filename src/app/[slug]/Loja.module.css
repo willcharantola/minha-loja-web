@@ -66,16 +66,14 @@
   overflow-wrap: anywhere;
 }
 
-.tipo {
-  color: var(--cor-texto-suave);
-  font-size: 0.9375rem;
-}
-
+/* WhatsApp e Instagram lado a lado, com a mesma largura (um só ocupa a linha) */
 .contatos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--espaco-2);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--espaco-3);
+  width: 100%;
+  max-width: 360px;
   margin-top: var(--espaco-3);
 }
 
@@ -85,10 +83,11 @@
   align-items: center;
   justify-content: center;
   gap: var(--espaco-2);
-  min-height: 44px;
-  padding: var(--espaco-2) var(--espaco-4);
-  border-radius: var(--raio-pilula);
+  min-height: 48px;
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio);
   font-weight: 600;
+  overflow-wrap: anywhere;
   text-decoration: none;
   border: 2px solid var(--cor-destaque);
 }
@@ -108,39 +107,6 @@
   filter: brightness(0.94);
 }
 
-/* ------------------------------------------------------------------ categorias */
-
-.navCategorias {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: var(--cor-fundo);
-  border-bottom: 1px solid var(--cor-borda);
-}
-
-.navCategorias ul {
-  max-width: var(--largura-site);
-  margin: 0 auto;
-  padding: var(--espaco-3) var(--espaco-4);
-  list-style: none;
-  display: flex;
-  gap: var(--espaco-2);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.navCategorias a {
-  display: block;
-  white-space: nowrap;
-  padding: var(--espaco-2) var(--espaco-4);
-  border-radius: var(--raio-pilula);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  text-decoration: none;
-  color: var(--cor-texto-sobre-destaque);
-  background: var(--cor-destaque);
-}
-
 /* ------------------------------------------------------------------ produtos */
 
 .conteudo {
@@ -150,11 +116,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--espaco-6);
-}
-
-.grupo {
-  /* a navegação fixa não cobre o título ao pular para a categoria */
-  scroll-margin-top: 72px;
 }
 
 .tituloGrupo {
@@ -168,103 +129,6 @@
   color: var(--cor-texto-suave);
   background: var(--cor-fundo);
   border-radius: var(--raio-grande);
-}
-
-.produtos {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  /* minmax(0, …): as fotos (600px) não podem alargar a coluna além da tela */
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--espaco-4);
-}
-
-.produto {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--cor-fundo);
-  border-radius: var(--raio-grande);
-  box-shadow: var(--sombra-cartao);
-}
-
-.fotos {
-  position: relative;
-}
-
-.galeria {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  aspect-ratio: 4 / 3;
-  background: var(--cor-fundo-suave);
-}
-
-.galeria img {
-  flex: 0 0 100%;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  scroll-snap-align: start;
-}
-
-.contadorFotos {
-  position: absolute;
-  right: var(--espaco-2);
-  bottom: var(--espaco-2);
-  padding: 2px var(--espaco-2);
-  border-radius: var(--raio-pilula);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--cor-fundo);
-  background: var(--cor-texto);
-  pointer-events: none;
-}
-
-.semFoto {
-  display: grid;
-  place-items: center;
-  /* no celular, sem foto não vale ocupar a tela; na grade, mesma altura das fotos */
-  height: 96px;
-  color: var(--cor-texto-desabilitado);
-  background: var(--cor-fundo-suave);
-}
-
-.corpoProduto {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-1);
-  padding: var(--espaco-4);
-}
-
-.nomeProduto {
-  font-size: 1.0625rem;
-  line-height: 1.3;
-}
-
-.preco {
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
-.descricao {
-  color: var(--cor-texto-suave);
-  font-size: 0.9375rem;
-  white-space: pre-line;
-}
-
-/* o botão fica no pé do cartão, alinhado entre cartões vizinhos na grade */
-.acoesProduto {
-  margin-top: auto;
-  padding-top: var(--espaco-3);
-}
-
-.botaoPedido {
-  width: 100%;
 }
 
 /* ------------------------------------------------------------------ informações */
@@ -373,19 +237,7 @@
     height: 260px;
   }
 
-  .produtos,
   .cartoesInfo {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .semFoto {
-    height: auto;
-    aspect-ratio: 4 / 3;
-  }
-}
-
-@media (min-width: 960px) {
-  .produtos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
