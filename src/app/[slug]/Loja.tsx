@@ -7,40 +7,15 @@ import {
   IconeInstagram,
   IconeLocal,
   IconeRelogio,
-  IconeSacola,
   IconeWhatsapp,
 } from '@/components/Icones/Icones';
 import { APP_NAME } from '@/config/app';
-import { linkDePedido, usuarioDoInstagram } from '@/lib/contato';
+import { usuarioDoInstagram } from '@/lib/contato';
 import { corDoTextoSobre } from '@/lib/cor';
 import { formatarPreco } from '@/lib/dinheiro';
-import type { Entrega, LojaPublica, ProdutoPublico } from '@/types/api';
+import type { Entrega, LojaPublica } from '@/types/api';
 import styles from './Loja.module.css';
-
-/** Quantos produtos do topo carregam a foto na hora (o resto, ao rolar). */
-const FOTOS_PRIORITARIAS = 2;
-
-interface Grupo {
-  id: string;
-  titulo: string;
-  produtos: ProdutoPublico[];
-}
-
-/** Uma seção por categoria (na ordem do lojista) e "Outros" para os sem categoria. */
-export function agruparProdutos(loja: LojaPublica): Grupo[] {
-  const grupos: Grupo[] = loja.categorias.map((c) => ({
-    id: `categoria-${c.id_categoria}`,
-    titulo: c.nome,
-    produtos: loja.produtos.filter((p) => p.id_categoria === c.id_categoria),
-  }));
-  const semCategoria = loja.produtos.filter(
-    (p) => !grupos.some((g) => g.produtos.includes(p)), // inclui categoria sem produtos visíveis
-  );
-  if (semCategoria.length > 0) {
-    grupos.push({ id: 'outros', titulo: grupos.length > 0 ? 'Outros' : 'Produtos', produtos: semCategoria });
-  }
-  return grupos.filter((g) => g.produtos.length > 0);
-}
+import { ProdutosDaLoja } from './ProdutosDaLoja';
 
 /** Cor da loja como variável CSS, com o texto de maior contraste sobre ela. */
 function estiloDaCor(cor: string | null): CSSProperties | undefined {
@@ -52,9 +27,7 @@ function estiloDaCor(cor: string | null): CSSProperties | undefined {
 }
 
 export function Loja({ loja }: { loja: LojaPublica }) {
-  const grupos = agruparProdutos(loja);
   const instagram = usuarioDoInstagram(loja.link_instagram);
-  let posicao = 0; // para priorizar as fotos dos primeiros produtos
 
   return (
     <div className={styles.pagina} style={estiloDaCor(loja.cor_base)}>
@@ -73,7 +46,6 @@ export function Loja({ loja }: { loja: LojaPublica }) {
             </span>
           )}
           <h1 className={styles.nome}>{loja.nome}</h1>
-          <p className={styles.tipo}>{loja.tipo_negocio}</p>
 
           {(loja.link_whatsapp || instagram) && (
             <div className={styles.contatos}>
@@ -105,40 +77,11 @@ export function Loja({ loja }: { loja: LojaPublica }) {
         </div>
       </header>
 
-      {grupos.length > 1 && (
-        <nav className={styles.navCategorias} aria-label="Categorias">
-          <ul>
-            {grupos.map((g) => (
-              <li key={g.id}>
-                <a href={`#${g.id}`}>{g.titulo}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-
       <main className={styles.conteudo}>
-        {grupos.length === 0 ? (
+        {loja.produtos.length === 0 ? (
           <p className={styles.vazio}>Esta loja ainda não tem produtos à mostra. Volte em breve!</p>
         ) : (
-          grupos.map((g) => (
-            <section key={g.id} id={g.id} className={styles.grupo} aria-labelledby={`titulo-${g.id}`}>
-              <h2 id={`titulo-${g.id}`} className={styles.tituloGrupo}>
-                {g.titulo}
-              </h2>
-              <ul className={styles.produtos}>
-                {g.produtos.map((p) => (
-                  <li key={p.id_produto}>
-                    <CartaoProduto
-                      produto={p}
-                      linkWhatsapp={loja.link_whatsapp}
-                      prioritario={posicao++ < FOTOS_PRIORITARIAS}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))
+          <ProdutosDaLoja loja={loja} />
         )}
 
         <Informacoes loja={loja} />
@@ -148,78 +91,6 @@ export function Loja({ loja }: { loja: LojaPublica }) {
         Loja criada com <Link href="/">{APP_NAME}</Link>
       </footer>
     </div>
-  );
-}
-
-function CartaoProduto({
-  produto,
-  linkWhatsapp,
-  prioritario,
-}: {
-  produto: ProdutoPublico;
-  linkWhatsapp: string | null;
-  prioritario: boolean;
-}) {
-  const idTitulo = `produto-${produto.id_produto}`;
-  const { imagens } = produto;
-
-  return (
-    <article className={styles.produto} aria-labelledby={idTitulo}>
-      {imagens.length === 0 ? (
-        <div className={styles.semFoto}>
-          <IconeSacola tamanho={40} />
-        </div>
-      ) : (
-        <div className={styles.fotos}>
-          <div
-            className={styles.galeria}
-            // Com várias fotos a faixa rola para o lado; com foco, rola pelo teclado.
-            {...(imagens.length > 1
-              ? { role: 'region', 'aria-label': `Fotos de ${produto.nome}`, tabIndex: 0 }
-              : {})}
-          >
-            {imagens.map((url, i) => (
-              <img
-                key={url}
-                src={url}
-                alt={i === 0 ? produto.nome : `${produto.nome}, foto ${i + 1}`}
-                width={600}
-                height={450}
-                loading={prioritario && i === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
-            ))}
-          </div>
-          {imagens.length > 1 && (
-            <span className={styles.contadorFotos} aria-hidden="true">
-              {imagens.length} fotos ›
-            </span>
-          )}
-        </div>
-      )}
-
-      <div className={styles.corpoProduto}>
-        <h3 id={idTitulo} className={styles.nomeProduto}>
-          {produto.nome}
-        </h3>
-        <p className={styles.preco}>{formatarPreco(produto.preco)}</p>
-        {produto.descricao && <p className={styles.descricao}>{produto.descricao}</p>}
-        {linkWhatsapp && (
-          <div className={styles.acoesProduto}>
-            <a
-              className={`${styles.botaoDestaque} ${styles.botaoPedido}`}
-              href={linkDePedido(linkWhatsapp, produto)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Pedir pelo WhatsApp: ${produto.nome}`} // começa pelo texto visível (WCAG 2.5.3)
-            >
-              <IconeWhatsapp tamanho={20} />
-              Pedir pelo WhatsApp
-            </a>
-          </div>
-        )}
-      </div>
-    </article>
   );
 }
 

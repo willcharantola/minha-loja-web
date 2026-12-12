@@ -1,41 +1,52 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { LOJA_PUBLICA } from '@/test/dados';
 import type { LojaPublica } from '@/types/api';
-import { agruparProdutos, Loja, textoHorario } from './Loja';
+import { Loja, textoHorario } from './Loja';
+import { abasDaLoja } from './ProdutosDaLoja';
 
 const loja = (alteracoes: Partial<LojaPublica> = {}): LojaPublica => ({ ...LOJA_PUBLICA, ...alteracoes });
 
 describe('Loja (página pública)', () => {
-  it('mostra a identidade, as categorias na ordem do lojista e "Outros" no fim', () => {
+  it('mostra o nome sem o tipo de negócio e as abas "Todos", categorias e "Outros"', () => {
     render(<Loja loja={loja()} />);
 
     expect(screen.getByRole('heading', { level: 1, name: 'Thethê Forminhas' })).toBeInTheDocument();
-    expect(screen.getByText('Confeitaria')).toBeInTheDocument();
+    expect(screen.queryByText('Confeitaria')).not.toBeInTheDocument();
 
-    const nav = screen.getByRole('navigation', { name: 'Categorias' });
-    expect(
-      within(nav)
-        .getAllByRole('link')
-        .map((a) => a.textContent),
-    ).toEqual(['Aniversários', 'Casamentos', 'Outros']);
-    expect(within(nav).getByRole('link', { name: 'Casamentos' })).toHaveAttribute('href', '#categoria-10');
-
-    const titulos = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    expect(titulos).toEqual(['Aniversários', 'Casamentos', 'Outros', 'Como comprar']);
+    const abas = within(screen.getByRole('group', { name: 'Filtrar por categoria' })).getAllByRole('button');
+    expect(abas.map((a) => a.textContent)).toEqual(['Todos', 'Aniversários', 'Casamentos', 'Outros']);
+    expect(abas[0]).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByRole('article')).toHaveLength(3);
   });
 
-  it('cada produto tem foto, preço e o botão de pedir com a mensagem pronta', () => {
+  it('filtra os produtos pela aba escolhida', () => {
+    render(<Loja loja={loja()} />);
+    const nomes = () =>
+      screen.getAllByRole('article').map((a) => within(a).getByRole('heading', { level: 3 }).textContent);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Casamentos' }));
+    expect(screen.getByRole('button', { name: 'Casamentos' })).toHaveAttribute('aria-pressed', 'true');
+    expect(nomes()).toEqual(['Forminha 1']);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Outros' }));
+    expect(nomes()).toEqual(['Vela']);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Todos' }));
+    expect(nomes()).toEqual(['Forminha 2', 'Forminha 1', 'Vela']);
+  });
+
+  it('cada produto tem a foto principal, nome, descrição, preço e o botão de pedir', () => {
     render(<Loja loja={loja()} />);
 
     const produto = screen.getByRole('article', { name: 'Forminha 2' });
     expect(within(produto).getByText('R$ 29,90')).toBeInTheDocument();
     expect(within(produto).getByText('Pacote com 50.')).toBeInTheDocument();
+    expect(within(produto).getAllByRole('img')).toHaveLength(1);
     expect(within(produto).getByRole('img', { name: 'Forminha 2' })).toHaveAttribute(
       'src',
       'http://localhost:3001/uploads/a.png',
     );
-    expect(within(produto).getByRole('region', { name: 'Fotos de Forminha 2' })).toBeInTheDocument();
 
     const pedir = within(produto).getByRole('link', { name: 'Pedir pelo WhatsApp: Forminha 2' });
     const url = new URL(pedir.getAttribute('href')!);
@@ -68,17 +79,25 @@ describe('Loja (página pública)', () => {
     expect(pagina.style.getPropertyValue('--cor-texto-sobre-destaque')).toBe('#111827');
   });
 
-  it('sem produtos mostra um aviso e sem a navegação de categorias', () => {
+  it('sem produtos mostra um aviso e nenhuma aba', () => {
     render(<Loja loja={loja({ produtos: [], categorias: [] })} />);
     expect(screen.getByText(/ainda não tem produtos à mostra/)).toBeInTheDocument();
-    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+    expect(screen.queryByRole('group')).not.toBeInTheDocument();
   });
 });
 
-describe('agruparProdutos', () => {
-  it('sem categorias, todos ficam em "Produtos"', () => {
-    const grupos = agruparProdutos(loja({ categorias: [] }));
-    expect(grupos.map((g) => [g.titulo, g.produtos.length])).toEqual([['Produtos', 3]]);
+describe('abasDaLoja', () => {
+  it('sem categorias, só "Todos" (as abas nem aparecem)', () => {
+    expect(abasDaLoja(loja({ categorias: [] })).map((a) => a.rotulo)).toEqual(['Todos']);
+  });
+
+  it('sem produtos sem categoria, não há "Outros"', () => {
+    const produtos = LOJA_PUBLICA.produtos.filter((p) => p.id_categoria !== null);
+    expect(abasDaLoja(loja({ produtos })).map((a) => a.rotulo)).toEqual([
+      'Todos',
+      'Aniversários',
+      'Casamentos',
+    ]);
   });
 });
 

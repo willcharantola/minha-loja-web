@@ -39,7 +39,8 @@ Visão geral, regras de negócio e convenções: `../CLAUDE.md` (pasta comum). E
   cor da loja e contraste: `src/lib/cor.ts`.
 - Área logada: `src/app/app/layout.tsx` (largura de celular + navegação inferior). Páginas são componentes
   de cliente que carregam os dados com `api()`.
-- Página pública `src/app/[slug]/`: componente de servidor sem JavaScript próprio; dados por
+- Página pública `src/app/[slug]/`: componente de servidor; só as abas e a lista de produtos
+  (`ProdutosDaLoja.tsx`) são de cliente, para filtrar por categoria. Dados por
   `buscarPaginaPublica()` (`src/lib/loja-publica.ts`, `'use cache'` + tag `loja:<slug>`). Ela usa a cor da
   loja só como fundo (`--cor-destaque` + `--cor-texto-sobre-destaque`), nunca como cor de texto.
 - Alterações na loja feitas pelo `api()` avisam o `AtualizadorPaginaPublica` (layout do `/app`), que expira
