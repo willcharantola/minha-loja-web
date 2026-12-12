@@ -36,7 +36,7 @@ describe('Loja (página pública)', () => {
     expect(nomes()).toEqual(['Forminha 2', 'Forminha 1', 'Vela']);
   });
 
-  it('cada produto tem a foto principal, nome, descrição, preço e o botão de pedir', () => {
+  it('cada produto tem a foto principal, nome, descrição e preço, sem link de WhatsApp', () => {
     render(<Loja loja={loja()} />);
 
     const produto = screen.getByRole('article', { name: 'Forminha 2' });
@@ -48,19 +48,13 @@ describe('Loja (página pública)', () => {
       'http://localhost:3001/uploads/a.png',
     );
 
-    const pedir = within(produto).getByRole('link', { name: 'Pedir pelo WhatsApp: Forminha 2' });
-    const url = new URL(pedir.getAttribute('href')!);
-    expect(url.searchParams.get('text')).toBe(
-      'Olá! Vi o produto Forminha 2 (R$ 29,90) na sua loja e gostaria de pedir.',
-    );
-    expect(pedir).toHaveAttribute('target', '_blank');
-    expect(pedir).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(within(produto).queryByRole('link')).not.toBeInTheDocument();
   });
 
-  it('sem WhatsApp não há botão de pedir nem de contato', () => {
+  it('sem WhatsApp não há botão de contato', () => {
     render(<Loja loja={loja({ link_whatsapp: null })} />);
     expect(screen.queryByRole('link', { name: /WhatsApp/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Instagram @thethe' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Instagram' })).toBeInTheDocument();
   });
 
   it('mostra entrega, horários, retirada e formas de pagamento', () => {
